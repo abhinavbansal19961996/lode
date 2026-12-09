@@ -160,6 +160,18 @@ func TabIndex(k backend.Kind, s string) int {
 	return -1
 }
 
+// TabChoices lists what --tab accepts for a kind: the tab names lower-cased, to
+// match how lode help and man lode document them, followed by the numeric range
+// TabIndex also accepts.
+func TabChoices(k backend.Kind) string {
+	tabs := k.Tabs()
+	names := make([]string, len(tabs))
+	for i, n := range tabs {
+		names[i] = strings.ToLower(n)
+	}
+	return fmt.Sprintf("%s or 1-%d", strings.Join(names, ", "), len(tabs))
+}
+
 // Conn returns the workspace's connection.
 func (m *Model) Conn() config.Connection { return m.conn }
 

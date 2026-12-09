@@ -53,7 +53,7 @@ func Check(ctx context.Context, w, errw io.Writer, cfg *config.Config, check Che
 	conns, unknown := selectConns(cfg, names)
 	if len(unknown) > 0 {
 		for _, n := range unknown {
-			fmt.Fprintf(errw, "error: unknown connection %q\n", n)
+			fmt.Fprintf(errw, "error: unknown connection %q (see lode ls)\n", n)
 		}
 		return ExitFailure
 	}

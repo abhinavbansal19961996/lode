@@ -45,10 +45,12 @@ func TestRunErrors(t *testing.T) {
 	if code, _, errOut := runArgs("--config", fixture, "nope"); code != 1 || !strings.Contains(errOut, `unknown connection "nope"`) {
 		t.Fatalf("code=%d stderr=%q", code, errOut)
 	}
-	if code, _, errOut := runArgs("--config", fixture, "orders-prod", "--tab", "groups"); code != 2 || !strings.Contains(errOut, `unknown tab "groups"`) {
+	if code, _, errOut := runArgs("--config", fixture, "orders-prod", "--tab", "groups"); code != 2 ||
+		!strings.Contains(errOut, `unknown tab "groups" for postgres (tabs: tables, query, activity, info or 1-4)`) {
 		t.Fatalf("code=%d stderr=%q", code, errOut)
 	}
-	if code, _, _ := runArgs("--config", fixture, "check", "nope"); code != 1 {
-		t.Fatalf("check unknown: code=%d", code)
+	if code, _, errOut := runArgs("--config", fixture, "check", "nope"); code != 1 ||
+		!strings.Contains(errOut, `unknown connection "nope" (see lode ls)`) {
+		t.Fatalf("check unknown: code=%d stderr=%q", code, errOut)
 	}
 }

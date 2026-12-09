@@ -1,6 +1,7 @@
 package workspace
 
 import (
+	"strings"
 	"testing"
 
 	tea "github.com/charmbracelet/bubbletea"
@@ -131,5 +132,27 @@ func TestTabMsgRouting(t *testing.T) {
 func TestTabIndex(t *testing.T) {
 	if TabIndex(backend.KindKafka, "groups") != 2 || TabIndex(backend.KindSQL, "2") != 1 || TabIndex(backend.KindRedis, "nope") != -1 {
 		t.Fatal("TabIndex")
+	}
+}
+
+func TestTabChoices(t *testing.T) {
+	for _, tc := range []struct {
+		kind backend.Kind
+		want string
+	}{
+		{backend.KindSQL, "tables, query, activity, info or 1-4"},
+		{backend.KindRedis, "keys, console, activity, info or 1-4"},
+		{backend.KindKafka, "topics, messages, groups, brokers or 1-4"},
+	} {
+		if got := TabChoices(tc.kind); got != tc.want {
+			t.Errorf("TabChoices(%v) = %q, want %q", tc.kind, got, tc.want)
+		}
+		// Every name the message advertises must actually be accepted, so the
+		// two cannot drift apart.
+		for _, n := range strings.Split(strings.SplitN(tc.want, " or ", 2)[0], ", ") {
+			if TabIndex(tc.kind, n) < 0 {
+				t.Errorf("TabChoices(%v) offers %q but TabIndex rejects it", tc.kind, n)
+			}
+		}
 	}
 }
