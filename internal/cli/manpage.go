@@ -66,6 +66,11 @@ func ManPage(version, date string) string {
 		m.tp(bold(f[0]))
 		m.text(f[1])
 	}
+	m.para("Defaults:")
+	for _, f := range defaultsFields {
+		m.tp(bold(f[0]))
+		m.text(f[1])
+	}
 
 	m.section("PASSWORD SOURCES")
 	m.para("Passwords are resolved when a connection opens, never logged, never shown and " +
@@ -160,6 +165,27 @@ var configFields = [][2]string{
 	{"env", "local, dev, stage or prod: colours the header; prod is read-only by default."},
 	{"readonly", "true or false; overrides the env default."},
 	{"mode", "Redis: standalone (default) or cluster (the URL host is the seed node)."},
+}
+
+// defaultsFields documents the defaults keys (SPEC §4), in DefaultsKeys'
+// order. The defaults and limits come from the config constants so they
+// cannot drift.
+var defaultsFields = [][2]string{
+	{"query_row_limit", fmt.Sprintf("Rows a Query result keeps; default %s, must be positive.", thousands(config.DefaultQueryRowLimit))},
+	{"timeout", fmt.Sprintf("Bounds connecting and every request except Query statements; default %s, must be a positive duration.", config.DefaultTimeout)},
+	{"refresh", fmt.Sprintf("Activity / Groups / Brokers auto-refresh; default %s, must be a positive duration.", config.DefaultRefresh)},
+	{"kafka_buffer", fmt.Sprintf("Messages kept by the Kafka Messages tab; default %s, 1 to %s.", thousands(config.DefaultKafkaBuffer), thousands(config.MaxKafkaBuffer))},
+	{"redis_scan_limit", fmt.Sprintf("Keys one Redis Keys search loads before asking; default %s, 1 to %s.", thousands(config.DefaultRedisScanLimit), thousands(config.MaxRedisScanLimit))},
+	{"redis_separator", fmt.Sprintf("Groups Redis keys in the tree view; default %q, 1 to %d characters.", config.DefaultRedisSeparator, config.MaxRedisSeparator)},
+}
+
+// thousands groups a decimal number for the man page: 100000 -> 100,000.
+func thousands(n int) string {
+	s := fmt.Sprint(n)
+	for i := len(s) - 3; i > 0; i -= 3 {
+		s = s[:i] + "," + s[i:]
+	}
+	return s
 }
 
 // passwordSources documents the password sources (SPEC §4).
