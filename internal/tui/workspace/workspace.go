@@ -506,7 +506,7 @@ func (m *Model) HelpSections() []components.HelpSection {
 		general = append(general, components.Hint{Key: "u", Desc: "open " + tool + " on this connection"})
 	}
 	general = append(general,
-		components.Hint{Key: "ctrl+o", Desc: "switch connection"},
+		components.HintFor(keys.Switch),
 		components.Hint{Key: "h", Desc: "back to connections"},
 		components.Hint{Key: "?", Desc: "toggle help"},
 		components.Hint{Key: "q", Desc: "quit"},
