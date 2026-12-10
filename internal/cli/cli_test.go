@@ -194,7 +194,7 @@ func TestCheckUnknownName(t *testing.T) {
 	if code := Check(context.Background(), &out, &errOut, cfg, check, []string{"cache", "nope"}); code != ExitFailure {
 		t.Fatalf("exit = %d", code)
 	}
-	if called || !strings.Contains(errOut.String(), `unknown connection "nope"`) {
+	if called || !strings.Contains(errOut.String(), `unknown connection "nope" (see lode ls)`) {
 		t.Fatalf("called=%v stderr=%q", called, errOut.String())
 	}
 }

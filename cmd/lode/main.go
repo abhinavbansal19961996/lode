@@ -112,7 +112,7 @@ func runTUI(inv cli.Invocation, cfg *config.Config, log *slog.Logger, stderr io.
 			kind := backend.KindOf(c.Type)
 			tab = workspace.TabIndex(kind, inv.Tab)
 			if tab < 0 {
-				fmt.Fprintf(stderr, "error: unknown tab %q for %s (tabs: %v)\n", inv.Tab, c.Type, kind.Tabs())
+				fmt.Fprintf(stderr, "error: unknown tab %q for %s (tabs: %s)\n", inv.Tab, c.Type, workspace.TabChoices(kind))
 				return cli.ExitUsage
 			}
 		}
